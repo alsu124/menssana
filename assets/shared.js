@@ -67,12 +67,16 @@ export const vialDefs = `<svg width="0" height="0" style="position:absolute" ari
 <radialGradient id="v-sh"><stop offset="0" stop-color="#4a2c1c" stop-opacity=".34"/><stop offset="1" stop-color="#4a2c1c" stop-opacity="0"/></radialGradient>
 </defs></svg>`;
 
+const bag = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6.5h14v11H3zM6.8 9V5a3.2 3.2 0 0 1 6.4 0v4"/></svg>';
+export const kind = (p) => (FAMILIES[p.family] ? FAMILIES[p.family].one + ' аромат' : 'Аромат');
+export const title = (p) => `<b>${esc(p.brand)}</b> <span>${esc(p.name)}</span>`;
+export const addButton = (p) => { const ml = volumesOf(p)[0]; return `<button class="add" type="button" data-ml="${ml}" title="В корзину, ${ml} мл" aria-label="Добавить в корзину ${esc(p.brand + ' ' + p.name)}, ${ml} мл">${bag}</button>`; };
 export function card(p) {
-  const v0 = volumesOf(p)[0], url = `/menssana/aromat/${p.id}/`, full = esc(p.brand + ' ' + p.name);
   return `<article class="card${p.stock ? '' : ' out'}" data-id="${esc(p.id)}">
-<div class="pic">${vial(p, '5', '10 84 180 236')}</div>
-<p class="cost">${p.stock ? (volumesOf(p).length > 1 ? 'от ' : '') + rub(minPrice(p)) : 'нет в наличии'}</p>
-<a class="ttl" href="${url}"><b>${esc(p.brand)}</b><span>${esc(p.name)}</span></a>
-${p.stock ? `<button class="add" type="button" data-ml="${v0}" aria-label="Добавить в корзину ${full}, ${v0} мл">+ ${v0} мл</button>` : ''}
+<div class="pic">${vial(p, '5', '10 84 180 236')}${p.stock ? addButton(p) : '<p class="no">нет в наличии</p>'}</div>
+<p class="kind">${kind(p)}</p>
+<a class="ttl" href="/menssana/aromat/${p.id}/">${title(p)}</a>
+<p class="kind ml">${volumesOf(p).join(' · ')} мл</p>
+${p.stock ? `<p class="cost">${volumesOf(p).length > 1 ? 'от ' : ''}${rub(minPrice(p))}</p>` : ''}
 </article>`;
 }

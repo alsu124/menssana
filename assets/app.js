@@ -1,4 +1,4 @@
-import { FAMILIES, card, esc, minPrice, plural, rub, search, slugify, vial, volumesOf } from './shared.js?v=24e0f6d5';
+import { FAMILIES, card, kind, title, esc, minPrice, plural, rub, search, slugify, vial, volumesOf } from './shared.js?v=ab8c5b45';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let loading;
@@ -117,7 +117,7 @@ if (order) (async () => {
     $('#cart-empty').hidden = !!c.length; order.hidden = !c.length;
     if (gone) toast('Часть ароматов закончилась, мы убрали их из корзины');
     gone = false;
-    $('#lines').innerHTML = c.map((x, i) => { const p = all.get(x.id); return `<li data-i="${i}"><a href="/menssana/aromat/${esc(p.id)}/" tabindex="-1" aria-hidden="true">${vial(p, x.ml)}</a><a href="/menssana/aromat/${esc(p.id)}/"><b>${esc(p.brand)}</b>${esc(p.name)}, ${x.ml} мл</a><div class="qty"><button type="button" data-d="-1" aria-label="Убрать один">−</button><span>${x.q}</span><button type="button" data-d="1" aria-label="Добавить один">+</button></div><span class="price">${rub(p.prices[x.ml] * x.q)}</span></li>`; }).join('');
+    $('#lines').innerHTML = c.map((x, i) => { const p = all.get(x.id); return `<li data-i="${i}"><a href="/menssana/aromat/${esc(p.id)}/" tabindex="-1" aria-hidden="true">${vial(p, x.ml)}</a><a href="/menssana/aromat/${esc(p.id)}/"><span class="kind">${kind(p)}</span><span class="nm">${title(p)}</span><span class="kind ml">${x.ml} мл</span></a><div class="qty"><button type="button" data-d="-1" aria-label="Убрать один">−</button><span>${x.q}</span><button type="button" data-d="1" aria-label="Добавить один">+</button></div><span class="price">${rub(p.prices[x.ml] * x.q)}</span></li>`; }).join('');
     sum();
   }
   function sum() {
