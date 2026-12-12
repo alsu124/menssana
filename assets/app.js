@@ -1,4 +1,4 @@
-import { FAMILIES, card, esc, minPrice, plural, rub, search, slugify, vial, volumesOf } from './shared.js?v=31f77b21';
+import { FAMILIES, card, esc, minPrice, plural, rub, search, slugify, vial, volumesOf } from './shared.js?v=55563a91';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let loading;
@@ -101,9 +101,9 @@ if (order) (async () => {
   let all, conf = { pay: false, cdek: false };
   try { all = new Map((await catalog()).map((p) => [p.id, p])); } catch { $('#cart-empty').hidden = false; $('#cart-empty h2').textContent = 'Не удалось загрузить цены'; $('#cart-empty p').textContent = 'Проверьте интернет и обновите страницу. Корзина сохранилась.'; return; }
   const demo = !!document.body.dataset.demo; // версия без сервера: заказ не отправить, данные не собираем
-  if (demo) { form.querySelectorAll('input,textarea').forEach((x) => { if (x.type !== 'radio') x.disabled = true; }); btn.disabled = true; }
-  else try { conf = await api('config'); } catch { /* оплату и расчёт СДЭК не показываем, заказ всё равно попробуем отправить */ }
+  if (!demo) try { conf = await api('config'); } catch { /* оплату и расчёт СДЭК не показываем, заказ всё равно попробуем отправить */ }
   const form = $('#checkout'), err = $('#err'), btn = $('#submit');
+  if (demo) { form.querySelectorAll('input,textarea').forEach((x) => { if (x.type !== 'radio') x.disabled = true; }); btn.disabled = true; }
   let ship = null, cities = [], points = [], cityCode = null, gone = false;
   const method = () => form.elements.delivery.value;
   const online = () => conf.pay && form.elements.pay.value === 'online';
