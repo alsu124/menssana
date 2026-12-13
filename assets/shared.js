@@ -73,7 +73,7 @@ export const title = (p) => `<b>${esc(p.brand)}</b> <span>${esc(p.name)}</span>`
 export const addButton = (p) => { const ml = volumesOf(p)[0]; return `<button class="add" type="button" data-ml="${ml}" title="В корзину, ${ml} мл" aria-label="Добавить в корзину ${esc(p.brand + ' ' + p.name)}, ${ml} мл">${bag}</button>`; };
 export function card(p) {
   return `<article class="card${p.stock ? '' : ' out'}" data-id="${esc(p.id)}">
-<div class="pic">${vial(p, '5', '10 84 180 236')}${p.stock ? addButton(p) : '<p class="no">нет в наличии</p>'}</div>
+<div class="pic${p.photo ? ' ph' : ''}">${p.photo ? `<img src="/menssana/assets/photo/${p.id}.webp" alt="Флакон ${esc(p.brand + ' ' + p.name)}" loading="lazy">` : vial(p, '5', '10 84 180 236')}${p.stock ? addButton(p) : '<p class="no">нет в наличии</p>'}</div>
 <p class="kind">${kind(p)}</p>
 <a class="ttl" href="/menssana/aromat/${p.id}/">${title(p)}</a>
 <p class="kind ml">${volumesOf(p).join(' · ')} мл</p>

@@ -1,4 +1,4 @@
-import { FAMILIES, card, kind, title, esc, minPrice, plural, rub, search, slugify, vial, volumesOf } from './shared.js?v=ab8c5b45';
+import { FAMILIES, card, kind, title, esc, minPrice, plural, rub, search, slugify, vial, volumesOf } from './shared.js?v=b3937c78';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let loading;
